@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A09606A336
-	for <linux-snps-arc@archiver.kernel.org>; Thu, 24 Dec 2026 01:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F80606A31F
+	for <linux-snps-arc@archiver.kernel.org>; Thu, 24 Dec 2026 01:32:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f4n6fgzi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxrELNOD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LPZAowDX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHpO1SkJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NFnaDf/xpM0DLAVn28Un+yqzNBQyHjzt44VYBixICyQ=; b=f4n6fgzi3Wg9nCIsF9XfV1rWXC
-	bX4A6Kd1Ya/MTKcQSYPFpw4jC4xpSNOmjPmEf+/s3vrxqyiqyPVYeTTI4kFjifKjggjmpkqLkTj9k
-	PzitjQ6zV+4g2jmHRK/HpHlU2Ewy9Uot+6d/KGPeJgUSsjrtQ5G9LXRWbog7sIJn0zBnOd8UNV3AD
-	LhNEvHGsS1dyAVPWCStksobkvTi+akkxyzQKEcMsj+4/KvaF1k5lVDF7bkTFVGI2OlaIVWv/UQaNK
-	079tF8qFWhSGJ7GbkMi8f/JTIPNVPLzkXWaQ3sl4bI6yvSbcE2vWCPwgCIrhRwwjJHoZ9cIOsj54m
-	dE5vCK+w==;
+	bh=zUEpy2M1rry0pPhB+cxvF5R+f6e1U7IZSBZArCkogRo=; b=LPZAowDXJGk1fmrkZ5FR1B8nRn
+	pjXTH6MNRb7WlUrpnVJOfYI9qOgMBFggUm1E1BMnpLhbISJSi3+0kcXjoHGCjWb5B2V2xeiXLx1jK
+	EDn27kWPSUDov5hZTnBBLJOoMkjqn7nwHtzPeXFZlxQ6HP0YxVts/rCwDWTzHm9sjEWcIiszqcVJ5
+	sLaIVCZm1rsXnxOyhzONseNoZvJow0DP7hMlq1FOsptCOUBdXM2pT4aC2eCdgLfHBg8uOnkflEM19
+	IsetpU/sTxyfH13TWxn+4ilxEs0+4JU8h6n7anKmNtrXAHd9DlH54fqAd7u7xsbOifabazB6yYeSS
+	YwzagLgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXhK-0000000EIJk-1BMp;
+	id 1xgXhK-0000000EIK6-24EW;
 	Thu, 24 Dec 2026 01:32:50 +0000
-Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
+Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXgA-0000000EHI5-1GDX
+	id 1xgXgB-0000000EHK2-329E
 	for linux-snps-arc@lists.infradead.org;
-	Thu, 24 Dec 2026 01:31:40 +0000
-Received: by mail-ot1-x333.google.com with SMTP id 46e09a7af769-8654b652497so1500370a34.0
-        for <linux-snps-arc@lists.infradead.org>; Wed, 23 Dec 2026 17:31:38 -0800 (PST)
+	Thu, 24 Dec 2026 01:31:44 +0000
+Received: by mail-ot1-x32e.google.com with SMTP id 46e09a7af769-86658ca4d68so1581020a34.3
+        for <linux-snps-arc@lists.infradead.org>; Wed, 23 Dec 2026 17:31:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075897; x=1798680697; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798075899; x=1798680699; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rQDJAnZSeUc8jNe8R5Tq/BLNJ/IFKJHIWELYMWADeQo=;
-        b=HxrELNODsAWpTzXCVxHMo31aCUuRLWsMOCMEyPOoAvWl6Cf4xqqO/bg3iidYh+ts3Y
-         /er1oYWZNhMp7KqKZmbrgnPibb5ku161FhPZi3WE+0CxQrdWQOQHPpjfQsJqwwxpmU6D
-         5mht2OlRXE1uEzSXk5MuEkqep5gIwNkeG4nCZCjEYbO2BFvJECZLLCjBrSCf1KfLFI7r
-         rXw8xae8UVrGlg930yT6KzyebeMK9sGPD9BZu+bi68jeXZUCEoTK2kyN+s97M0YeMIGd
-         NkedYid0Qma/GoXgu+sfrYHSQtXkKQZE+BPzDXlFqSnYC9Q1DlF81uwQwxENao5dcLsz
-         qEQA==
+        bh=0/GM6ndOagr0ncw/0GwCgLfSxbb9AK2XinsIApxAYOQ=;
+        b=XHpO1SkJddjQlTNE6phOm/oonlwSd5oCE3dT0dlUhbOFLlM2IlYvBs+zaQvELLLS38
+         3LVWXwnkdp6TqK0OPvZ+0WiZ3eFWpBzXW0sKlK0vVBa2OrNKZyW36bZfD7MLOyhsnadP
+         qNwyS/6dEiQxoAQbRXpo0RNQ9L+fjFiqEy/EsX3AhOoDLuSGGzC+fxX/srhtDlSMryZP
+         NDTYNVr5l2JHRYq8Rerm3aj+XdlBYSUXK6KMtjLZCA/SrsIJuAsr6qrqoSFX1H7pZfTV
+         vhkv8MH/VAV0u7o36xOihkospfuFnbZxd2djc+nn+XeP4KmqYiNfYl+q4/+VL+E5WMhG
+         XiPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075897; x=1798680697;
+        d=1e100.net; s=20260707; t=1798075899; x=1798680699;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rQDJAnZSeUc8jNe8R5Tq/BLNJ/IFKJHIWELYMWADeQo=;
-        b=PLuEF9qQMg3OVJsJ2sWhyvhr9ZAt8LEHn0fYBf7czCvWCb/EmqmqEpWXXwxNx4+4Z+
-         QW5YNJ2grui4PenZR8z2XkvPJ+A7TzWtpQ+2j/KEI7W/t06tDF3hw8cbx2Dl/yxNp06O
-         7ekaM5sAJvAiKGGwx64KCRfuvB+m0gDSqVotI0Hg+FhqnSZDVFtfqFNJvihIu0r+pj3Q
-         q8RMtbAnoCKebWq/kr7tM5FyQeRotRDDN5K9ogzeNJRiBC3d2njzn7OS/wP25gojTfvN
-         5b0e2SmPKWRwnN89PvKYlK4ygXRZncaXsdHCPvBid2/wQ5qtFhM7Doe/9h/u73XKN3Qz
-         PLdA==
-X-Forwarded-Encrypted: i=1; AL+hErEu78+RPrgVXSXhEgbxdyn/iN/hr9WfECRa90P+7TQYjPKNUHTOz3FsPglYDdZnLshBtm4b5KWx06/p5zbhvA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFTsKmelnGKY0P3v31FGIRSM7YUdXgh2u0GGhezUCAPR2sI9UTj
-	vUzLUg4isvhtOWnMswuJkQrpcULRDXGuAAFnjnfBQakeOsWdWXv6Se7m
-X-Gm-Gg: AZFdTZfthxVAwkRrkk3HwvxkA9bx4uTtwAWf3twEeU/2jSoG72xlRUkUnlLeD6nzTzo
-	8/32Rk6EDE5eF4XESYgOYB3EIi0570A7dU4jGBLB1uWtTvxTC2kv11ly4lDmXOAfv7hyOg64/GJ
-	xhPtomh7BkDecAeZ0/5sgbokQCqlwheOdivRlSGHmUa5GdcLCv4JjQ4+61eG3HCx9S6NYQq7b+H
-	gOPUAM34j4JjcVeC20Pb1XB/Sio1fzWsLu/YvJYe+TeNU7vFgbutzw6CiiY6ibWzqvslGFnIYJ2
-	tWeOWZiRahvMTufnH0toLOw/f44VY7QxxaQJzHK7q9H67UhEDJWQt8snnzzBiHXrhCT+t3vPmpP
-	xlpVl9XZ+11Q0CvW9Vo/cC52gUPxlv/IhLAxo3jAlkJRvszd+dZoeF4nJzNQ8R0SktRBVUzC5wa
-	rQbSo/dS9ZHKvoMjckdRq7buqMPeSfZ8rriLIWseD/sI1kf6npmSVIi4ZPQzLLm1I1rmNOCYUbi
-	9PRTb4/m1V5VpOYmBOSt6PkUUUp+5ntYahrObvwKFdPlOYR4VDtslgPG2ASyYGUA1XVF+Y8LAX8
-	N21jMLnu+iCHs1JQnWut+yfP74l74RpyR3F4AkAmVgdvtvU+ONHbbqoKGXYu78UfCK3+9IaInis
-	9AY5wp4eN6kXKfkegbbAOhQsJWWUHKB2xReoi3caeOm2BGIvyGZjSa20t2cw43xHj3h+MxNDncd
-	20mhfQ5VF0J4Jy
-X-Received: by 2002:a05:6830:a19b:10b0:866:74b8:d47e with SMTP id 46e09a7af769-86684081264mr4592492a34.30.1798075897304;
-        Wed, 23 Dec 2026 17:31:37 -0800 (PST)
+        bh=0/GM6ndOagr0ncw/0GwCgLfSxbb9AK2XinsIApxAYOQ=;
+        b=laFJw0YeQrvKi1GsEbFuNlSxVs9eBSa/O8NfLtQ46NzAqokKSAyEExX5PhdCkYc+3T
+         vqJkTP0bLX+TeaYBc9LB3O4R3IA1Q4kn5jBQmBVYRDb5m6XQOpG//QOaNmUVqeNr3rgf
+         zCV3L6ncwHLIaVdLCqN1UBUBrefeeFOVydrycrV0N73Z7lf5MOuwQYZF0ue927HqglCB
+         3W84ZfYITun0PRxdRjNuHPxccLSWpASzOGvP81n3wCvbOkjoKe8qLSW2VVmxUJpwilv3
+         TloGfRhDcinKXigAlaJBDRC29xHtPfzKIxLp0ju4JPR68WGxlmE1Y+R4NNBaUPI/JrwQ
+         +cUA==
+X-Forwarded-Encrypted: i=1; AL+hErGM8JAiDbrKIUor+lPgme4p3OW8rOLy2uT1LbitaYpivLijiORqLH+T1+9/eHGRMiQzmKew9mY3U6bMlfviFg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHoi87/8C/9lmJII0LiLlpaKRl5+YgP5fy6tuXCBf3YmhBq41TA
+	8E/9fnuFqrNY7+6y68o6bJn7Z8PuWHZOZ2DTqZt5EjbM+PpGntOD1Vgi
+X-Gm-Gg: AZFdTZc0dBd83FL2LO+QKI4QS/7gM/UyY4QWD9/xQy/V5UkxE9FMVMsaQ7UD2Lirl96
+	YRrSYKbZDB8gpSIOaCEMigF/KdsB+V8ezbBvFmiGovdKFCo0OGK1wFBQhYWmA0m4g1B7TOzEr+J
+	ThwiOs/P16gTMSXQg65mDQ9YL8L0bDWoiFReXvJhIQeEWC/HDAf1cotUKGbw/0Gm2ttVJ7sCeL2
+	qlHzPy8zyKH6q/EKRRP1FC4WX189YXexSo9WlIizx90srQIN3zV7a0LnailLu9Hqj5c2S3Zc9Ot
+	vypWR5WEZk+cTrrZlRDDPcsGeVCHy4ml+6z/Vn+wED4uvTAHWTiHvcDcmhqCweUOuzaFjx8jh6x
+	OpB4S6Yd4AHp9HLWQQlwfvWcPeSOLuVytKK4khVqqiHzPYyjKheZuTWkl481MIqeMKJ3ZXPbQ1U
+	7p46WRWbNYkqIP0BOo/oJXGpm+QB7+Xjlz2IpsxfhMVfVxaxfGh5QmpeILn99dFF/O6tpU6mNMc
+	JplWXj7quXN6u7Zt7yTKhHKl0cI5nGiZlNZnyMvUXK40cvSEwlh7/UlyCaqDxabC19SrOfUC3vo
+	E+VKvLi4vv33crWz9LNqWOomx30NRrYZdTVIlRbxMvHrwZs2Yi9rDKfFJULHXlzVTFHZ9jFwrkM
+	1Y3ZCkJl9Rdo15Ddy7cFsYdW3V74SrjnCb233WAv95HMmJ7VvLJbjKQkX5oHtqPj78AFviGVPgP
+	2H12oDxqGvVQ0y
+X-Received: by 2002:a05:6830:264c:b0:866:6b2d:67a9 with SMTP id 46e09a7af769-86684080f2cmr6193235a34.28.1798075898967;
+        Wed, 23 Dec 2026 17:31:38 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.35
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:31:36 -0800 (PST)
+        Wed, 23 Dec 2026 17:31:38 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>
@@ -99,18 +99,17 @@ Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 11/12] clocksource/drivers/arc_timer: Put a clock that cannot be enabled
-Date: Thu, 24 Dec 2026 01:30:27 +0000
-Message-ID: <20261224013057.3518964-25-oss.patchbox@gmail.com>
+Subject: [PATCH 12/12] clocksource/drivers/arm_global_timer: Put the clock on init errors
+Date: Thu, 24 Dec 2026 01:30:28 +0000
+Message-ID: <20261224013057.3518964-26-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224013057.3518964-14-oss.patchbox@gmail.com>
 References: <20261224013057.3518964-14-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_173138_426970_B3351171 
-X-CRM114-Status: UNSURE (   8.96  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261223_173140_406910_BBDB89A8 
+X-CRM114-Status: GOOD (  11.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-snps-arc@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,29 +131,39 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arc_get_timer_clk() gets the clock of the timer and returns without
-putting it when it cannot be enabled.
+global_timer_of_register() disables the clock on errors but does not put
+it, and when the clock cannot be enabled it is not put either.
 
-Put it on this path.
+Put it in both cases.
 
-Fixes: 77c8d0d6b3f4 ("ARC: clockevent: DT based probe")
+Fixes: c1b40e447af8 ("clocksource: arm_global_timer: Add ARM global timer support")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/clocksource/arc_timer.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clocksource/arm_global_timer.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clocksource/arc_timer.c b/drivers/clocksource/arc_timer.c
-index cb18524cc13d..1f0e359f948a 100644
---- a/drivers/clocksource/arc_timer.c
-+++ b/drivers/clocksource/arc_timer.c
-@@ -43,6 +43,7 @@ static int noinline arc_get_timer_clk(struct device_node *node)
- 	ret = clk_prepare_enable(clk);
- 	if (ret) {
- 		pr_err("Couldn't enable parent clk\n");
-+		clk_put(clk);
- 		return ret;
- 	}
- 
+diff --git a/drivers/clocksource/arm_global_timer.c b/drivers/clocksource/arm_global_timer.c
+index 5e3d6bb7e437..18983f387ba9 100644
+--- a/drivers/clocksource/arm_global_timer.c
++++ b/drivers/clocksource/arm_global_timer.c
+@@ -404,7 +404,7 @@ static int __init global_timer_of_register(struct device_node *np)
+ 	if (!IS_ERR(gt_clk)) {
+ 		err = clk_prepare_enable(gt_clk);
+ 		if (err)
+-			goto out_unmap;
++			goto out_put_clk;
+ 	} else {
+ 		pr_warn("global-timer: clk not found\n");
+ 		err = -EINVAL;
+@@ -460,6 +460,8 @@ out_clk_nb:
+ 	clk_notifier_unregister(gt_clk, &gt_clk_rate_change_nb);
+ out_clk:
+ 	clk_disable_unprepare(gt_clk);
++out_put_clk:
++	clk_put(gt_clk);
+ out_unmap:
+ 	iounmap(gt_base);
+ 	WARN(err, "ARM Global timer register failed (%d)\n", err);
 -- 
 2.56.1
 
